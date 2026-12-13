@@ -1,0 +1,29 @@
+name: Daily Weather Notification
+
+on:
+  schedule:
+    - cron: '0 23 * * *'
+
+  workflow_dispatch:
+
+jobs:
+  weather-notification:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Send weather notification
+        env:
+          CWA_API_KEY: ${{ secrets.CWA_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python weather_notify.py
